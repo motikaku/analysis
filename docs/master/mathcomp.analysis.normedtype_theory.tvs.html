@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.normedtype_theory.tvs</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.17-00:27">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.17-22:30">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -169,31 +169,32 @@ HB instances:
 <span class="vernacular">Context</span><span class="id"> {</span><span id="absolutely_convex.K" class="id"><span name="absolutely_convex.K" class="id anchor tooltip">K<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/tvs.v#L129" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:9070" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numdomain.html#Num.NumDomain.Exports.numDomainType">numDomainType</a></span><span class="id">}</span><span class="id"> {</span><span id="absolutely_convex.V" class="id"><span name="absolutely_convex.V" class="id anchor tooltip">V<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/tvs.v#L129" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:9090" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#GRing.Lmodule.Exports.lmodType">lmodType</a></span><span class="id"> </span><span id="ref:9099" class="id link"><a href="mathcomp.analysis.normedtype_theory.tvs.html#K:1">K</a></span><span class="id">}</span>.<br>
 <span class="vernacular">Implicit</span><span class="gallina-kwd"> Type</span><span class="id"> A</span><span class="id"> :</span><span class="id"> </span><span id="ref:9121" class="id link"><a href="mathcomp.classical.classical_sets.html#set">set</a></span><span class="id"> </span><span id="ref:9125" class="id link"><a href="mathcomp.analysis.normedtype_theory.tvs.html#absolutely_convex.V">V</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="balanced_set" class="id"><span name="balanced_set" class="id anchor tooltip">balanced_set<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>isMeasureFamUub.phant_axioms :
-forall [d d' : measure_display] [X : measurableType d]
-  [Y : measurableType d'] [R : realType],
-(X -&gt; {measure set Y -&gt; \bar R}%R) -&gt; Type
+<span class="vernacular">Definition</span><span class="id"> </span><span id="balanced_set" class="id"><span name="balanced_set" class="id anchor tooltip">balanced_set<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>sfinite_kernel_subdef :
+forall {d d' : measure_display} {X : measurableType d}
+  {Y : measurableType d'} {R : realType} (s : R.-sfker X ~&gt; Y),
+exists2 s0 : (R.-ker X ~&gt; Y) ^nat,
+  forall n : nat, measure_fam_uub (X:=X) (Y:=Y) (s0 n) &amp;
+  forall (x : X) (U : set Y),
+  d'.-measurable%classic U -&gt; s x U = kseries (X:=X) (Y:=Y) (R:=R) s0 x U
 
-isMeasureFamUub.phant_axioms is not universe polymorphic
-Arguments isMeasureFamUub.phant_axioms [d d']%_measure_display_scope 
-  [X Y R] k%_function_scope
-isMeasureFamUub.phant_axioms is transparent
-Expands to: Constant mathcomp.analysis.kernel.isMeasureFamUub.phant_axioms
-Declared in library mathcomp.analysis.kernel, line 285, characters 0-185
+sfinite_kernel_subdef is not universe polymorphic
+Arguments sfinite_kernel_subdef {d d'}%_measure_display_scope {X Y R} s
+sfinite_kernel_subdef is transparent
+Expands to: Constant mathcomp.analysis.kernel.sfinite_kernel_subdef
+Declared in library mathcomp.analysis.kernel, line 211, characters 0-189
 </p><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.normedtype_theory.normed_module</summary><ul><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:8655">Builders_1.ball_balanced_set 8655</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/tvs.v#L132" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="A:3" class="id"><span name="A:3" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/tvs.v#L132" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="gallina-kwd"> forall</span><span class="id"> </span><span id="r:4" class="id"><span name="r:4" class="id anchor tooltip">r<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/tvs.v#L132" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span id="ref:9168" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numdomain.html#d57f8ea5c04769804302899e06b02be3">`|</a></span><span id="ref:9170" class="id link"><a href="mathcomp.analysis.normedtype_theory.tvs.html#r:4">r</a></span><span id="ref:9171" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numdomain.html#d57f8ea5c04769804302899e06b02be3">|</a></span><span id="ref:9172" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.orderedzmod.html#cb42ec59ad57b25928e1718b4e69e031"> &lt;=</a></span><span id="ref:9175" class="id"> </span><span class="id">1</span><span id="ref:9177" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span>&nbsp;(<span id="ref:9182" class="id"> </span><span id="ref:9183" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#69465b93895b71f577d2fe3f3ee139e8">*:%R</a></span><span id="ref:9187" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#69465b93895b71f577d2fe3f3ee139e8"> r</a></span>)<span id="ref:9190" class="id link"><a href="mathcomp.classical.classical_sets.html#3841cb3d3064bec36c216d013b694b70"> @`</a></span><span id="ref:9193" class="id"> </span><span id="ref:9194" class="id link"><a href="mathcomp.analysis.normedtype_theory.tvs.html#A:3">A</a></span><span id="ref:9195" class="id link"><a href="mathcomp.classical.classical_sets.html#e19db46c1d4073266228fb7781521a56"> `&lt;=`</a></span><span id="ref:9200" class="id"> </span><span id="ref:9201" class="id link"><a href="mathcomp.analysis.normedtype_theory.tvs.html#A:3">A</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="absolutely_convex_set" class="id"><span name="absolutely_convex_set" class="id anchor tooltip">absolutely_convex_set<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>isMeasureFamUub.phant_axioms :
+<span class="vernacular">Definition</span><span class="id"> </span><span id="absolutely_convex_set" class="id"><span name="absolutely_convex_set" class="id anchor tooltip">absolutely_convex_set<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>kzero :
 forall [d d' : measure_display] [X : measurableType d]
-  [Y : measurableType d'] [R : realType],
-(X -&gt; {measure set Y -&gt; \bar R}%R) -&gt; Type
+  (Y : measurableType d') (R : realType),
+X -&gt; {measure set Y -&gt; \bar R}%R
 
-isMeasureFamUub.phant_axioms is not universe polymorphic
-Arguments isMeasureFamUub.phant_axioms [d d']%_measure_display_scope 
-  [X Y R] k%_function_scope
-isMeasureFamUub.phant_axioms is transparent
-Expands to: Constant mathcomp.analysis.kernel.isMeasureFamUub.phant_axioms
-Declared in library mathcomp.analysis.kernel, line 285, characters 0-185
+kzero is not universe polymorphic
+Arguments kzero [d d']%_measure_display_scope [X] Y R _
+kzero is transparent
+Expands to: Constant mathcomp.analysis.kernel.kzero
+Declared in library mathcomp.analysis.kernel, line 231, characters 11-16
 </p><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.normedtype_theory.normed_module</summary><ul><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:8977">Builders_1.Builders_1.locally_convex_set 8977</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/tvs.v#L134" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="A:5" class="id"><span name="A:5" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/tvs.v#L134" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:9243" class="id link"><a href="mathcomp.analysis.convex.html#convex_set">convex_set</a></span><span class="id"> </span><span id="ref:9254" class="id link"><a href="mathcomp.analysis.normedtype_theory.tvs.html#A:5">A</a></span><span id="ref:9255" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"> /\</a></span><span id="ref:9258" class="id"> </span><span id="ref:9259" class="id link"><a href="mathcomp.analysis.normedtype_theory.tvs.html#balanced_set">balanced_set</a></span><span class="id"> </span><span id="ref:9272" class="id link"><a href="mathcomp.analysis.normedtype_theory.tvs.html#A:5">A</a></span>.<br>
 <br>
@@ -496,6 +497,83 @@ Qed.</div></details>
 <span class="id">}</span>.<br>
 <br>
 <span id="ConvexTvs.pack_" class="id"><span id="ConvexTvs.type" class="id"><span id="ConvexTvs.topology_structure_Nbhs_isTopological_mixin" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__GRing_Lmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__Algebra_Zmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__Algebra_AddUMagma_class" class="id"><span id="ConvexTvs.pseudometric_normed_Zmodule_TopologicalNmodule_isTopologicalZmodule_mixin" class="id"><span id="ConvexTvs" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__tvs_TopologicalLmodule_class" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_GRing_LSemiModule_and_pseudometric_normed_Zmodule_PreUniformZmodule" class="id"><span id="ConvexTvs.pseudometric_normed_Zmodule_PreUniformNmodule_isUniformNmodule_mixin" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__Algebra_AddSemigroup_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__tvs_NbhsLmodule_class" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_PreTopologicalLmodule_and_pseudometric_normed_Zmodule_PreUniformNmodule" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_GRing_LSemiModule_and_pseudometric_normed_Zmodule_PreUniformNmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__eqtype_Equality_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__Algebra_AddSemigroup" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__GRing_LSemiModule" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_GRing_Lmodule_and_pseudometric_normed_Zmodule_PreUniformZmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__Algebra_AddMagma_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__Algebra_BaseAddMagma" class="id"><span id="ConvexTvs.Exports" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_PreTopologicalLmodule_and_pseudometric_normed_Zmodule_PreUniformZmodule" class="id"><span id="ConvexTvs.Algebra_AddMagma_isAddSemigroup_mixin" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_pseudometric_normed_Zmodule_PreUniformZmodule_and_tvs_TopologicalLmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__Algebra_ChoiceBaseAddMagma_class" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_GRing_LSemiModule_and_pseudometric_normed_Zmodule_UniformNmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__Algebra_ChoiceBaseAddUMagma" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__pseudometric_normed_Zmodule_NbhsNmodule" class="id"><span id="ConvexTvs.filter_isFiltered_mixin" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__pseudometric_normed_Zmodule_TopologicalZmodule" class="id"><span id="ConvexTvs.axioms_" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__pseudometric_normed_Zmodule_PreTopologicalNmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__pseudometric_normed_Zmodule_TopologicalNmodule" class="id"><span id="ConvexTvs.clone" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__pseudometric_normed_Zmodule_TopologicalZmodule_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__Algebra_AddMagma" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__topology_structure_Topological_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__pseudometric_normed_Zmodule_NbhsZmodule_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__eqtype_Equality" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_GRing_LSemiModule_and_pseudometric_normed_Zmodule_UniformZmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__tvs_NbhsLmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__Algebra_BaseAddUMagma_class" class="id"><span id="ConvexTvs.phant_on_" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_PreTopologicalLmodule_and_uniform_structure_Uniform" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__tvs_PreTopologicalLmodule_class" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_GRing_Lmodule_and_pseudometric_normed_Zmodule_PreUniformNmodule" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_GRing_Lmodule_and_uniform_structure_Uniform" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__filter_Filtered" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__Algebra_Nmodule" class="id"><span id="ConvexTvs.Algebra_BaseZmoduleNmodule_isZmodule_mixin" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_PreTopologicalLmodule_and_pseudometric_normed_Zmodule_UniformNmodule" class="id"><span id="ConvexTvs.pseudometric_normed_Zmodule_PreTopologicalNmodule_isTopologicalNmodule_mixin" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_GRing_Lmodule_and_pseudometric_normed_Zmodule_UniformNmodule" class="id"><span id="ConvexTvs.sort" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__pseudometric_normed_Zmodule_PreTopologicalNmodule_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__Algebra_Nmodule_class" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_PreTopologicalLmodule_and_pseudometric_normed_Zmodule_UniformZmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__filter_Nbhs" class="id"><span id="ConvexTvs.GRing_Nmodule_isLSemiModule_mixin" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_TopologicalLmodule_and_pseudometric_normed_Zmodule_UniformZmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__Algebra_BaseAddMagma_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__GRing_Lmodule_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__uniform_structure_Uniform" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_NbhsLmodule_and_pseudometric_normed_Zmodule_PreUniformNmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__choice_Choice" class="id"><span id="ConvexTvs.copy" class="id"><span id="ConvexTvs.eqtype_hasDecEq_mixin" class="id"><span id="ConvexTvs.choice_hasChoice_mixin" class="id"><span id="ConvexTvs.Algebra_hasAdd_mixin" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__Algebra_BaseZmodule_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__pseudometric_normed_Zmodule_NbhsZmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__tvs_TopologicalLmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__Algebra_ChoiceBaseAddMagma" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_NbhsLmodule_and_pseudometric_normed_Zmodule_UniformZmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__filter_Nbhs_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__pseudometric_normed_Zmodule_PreUniformNmodule_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__choice_Choice_class" class="id"><span id="ConvexTvs.Exports.convexTvsType" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_TopologicalLmodule_and_pseudometric_normed_Zmodule_UniformNmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__pseudometric_normed_Zmodule_PreTopologicalZmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__pseudometric_normed_Zmodule_UniformZmodule_class" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_GRing_Lmodule_and_pseudometric_normed_Zmodule_UniformZmodule" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_NbhsLmodule_and_pseudometric_normed_Zmodule_PreUniformZmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__pseudometric_normed_Zmodule_TopologicalNmodule_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__Algebra_BaseZmodule" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_NbhsLmodule_and_pseudometric_normed_Zmodule_UniformNmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__Algebra_BaseAddUMagma" class="id"><span id="ConvexTvs.filter_selfFiltered_mixin" class="id"><span id="ConvexTvs.phant_clone" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__Algebra_ChoiceBaseAddUMagma_class" class="id"><span id="locally_convex" class="id"><span id="ConvexTvs" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__topology_structure_Topological" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__pseudometric_normed_Zmodule_NbhsNmodule_class" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_pseudometric_normed_Zmodule_PreUniformNmodule_and_tvs_TopologicalLmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__pseudometric_normed_Zmodule_UniformNmodule_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__uniform_structure_Uniform_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__tvs_PreTopologicalLmodule" class="id"><span id="ConvexTvs.Algebra_hasOpp_mixin" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__Algebra_AddUMagma" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__pseudometric_normed_Zmodule_UniformZmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__GRing_LSemiModule_class" class="id"><span id="ConvexTvs.Algebra_BaseAddUMagma_isAddUMagma_mixin" class="id"><span id="ConvexTvs.Algebra_hasZero_mixin" class="id"><span id="ConvexTvs.Algebra_BaseAddMagma_isAddMagma_mixin" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_NbhsLmodule_and_uniform_structure_Uniform" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_GRing_LSemiModule_and_uniform_structure_Uniform" class="id"><span id="ConvexTvs.on" class="id"><span id="ConvexTvs.tvs_TopologicalZmodule_isTopologicalLmodule_mixin" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__pseudometric_normed_Zmodule_PreUniformZmodule_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__pseudometric_normed_Zmodule_PreTopologicalZmodule_class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__filter_Filtered_class" class="id"><span id="ConvexTvs.class" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs_class__to__Algebra_Zmodule_class" class="id"><span id="ConvexTvs.on_" class="id"><span id="ConvexTvs.uniform_structure_Nbhs_isUniform_mixin_mixin" class="id"><span id="ConvexTvs.Exports.join_tvs_ConvexTvs_between_tvs_TopologicalLmodule_and_uniform_structure_Uniform" class="id"><span id="ConvexTvs.tvs_Uniform_isConvexTvs_mixin" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__pseudometric_normed_Zmodule_PreUniformNmodule" class="id"><span id="ConvexTvsElpiOperations" class="id"><span id="ConvexTvs.pseudometric_normed_Zmodule_UniformNmodule_isUniformZmodule_mixin" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__pseudometric_normed_Zmodule_PreUniformZmodule" class="id"><span id="ConvexTvs.Exports.tvs_ConvexTvs__to__pseudometric_normed_Zmodule_UniformNmodule" class="id"><span name="ConvexTvs.pack_" class="id anchor tooltip">#[short<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>isMeasureFamUub.phant_axioms :
+forall [d d' : measure_display] [X : measurableType d]
+  [Y : measurableType d'] [R : realType],
+(X -&gt; {measure set Y -&gt; \bar R}%R) -&gt; Type
+
+isMeasureFamUub.phant_axioms is not universe polymorphic
+Arguments isMeasureFamUub.phant_axioms [d d']%_measure_display_scope 
+  [X Y R] k%_function_scope
+isMeasureFamUub.phant_axioms is transparent
+Expands to: Constant mathcomp.analysis.kernel.isMeasureFamUub.phant_axioms
+Declared in library mathcomp.analysis.kernel, line 285, characters 0-185
+isMeasureFamUub.phant_axioms :
+forall [d d' : measure_display] [X : measurableType d]
+  [Y : measurableType d'] [R : realType],
+(X -&gt; {measure set Y -&gt; \bar R}%R) -&gt; Type
+
+isMeasureFamUub.phant_axioms is not universe polymorphic
+Arguments isMeasureFamUub.phant_axioms [d d']%_measure_display_scope 
+  [X Y R] k%_function_scope
+isMeasureFamUub.phant_axioms is transparent
+Expands to: Constant mathcomp.analysis.kernel.isMeasureFamUub.phant_axioms
+Declared in library mathcomp.analysis.kernel, line 285, characters 0-185
+isMeasureFamUub.phant_axioms :
+forall [d d' : measure_display] [X : measurableType d]
+  [Y : measurableType d'] [R : realType],
+(X -&gt; {measure set Y -&gt; \bar R}%R) -&gt; Type
+
+isMeasureFamUub.phant_axioms is not universe polymorphic
+Arguments isMeasureFamUub.phant_axioms [d d']%_measure_display_scope 
+  [X Y R] k%_function_scope
+isMeasureFamUub.phant_axioms is transparent
+Expands to: Constant mathcomp.analysis.kernel.isMeasureFamUub.phant_axioms
+Declared in library mathcomp.analysis.kernel, line 285, characters 0-185
+isMeasureFamUub.phant_axioms :
+forall [d d' : measure_display] [X : measurableType d]
+  [Y : measurableType d'] [R : realType],
+(X -&gt; {measure set Y -&gt; \bar R}%R) -&gt; Type
+
+isMeasureFamUub.phant_axioms is not universe polymorphic
+Arguments isMeasureFamUub.phant_axioms [d d']%_measure_display_scope 
+  [X Y R] k%_function_scope
+isMeasureFamUub.phant_axioms is transparent
+Expands to: Constant mathcomp.analysis.kernel.isMeasureFamUub.phant_axioms
+Declared in library mathcomp.analysis.kernel, line 285, characters 0-185
+isMeasureFamUub.phant_axioms :
+forall [d d' : measure_display] [X : measurableType d]
+  [Y : measurableType d'] [R : realType],
+(X -&gt; {measure set Y -&gt; \bar R}%R) -&gt; Type
+
+isMeasureFamUub.phant_axioms is not universe polymorphic
+Arguments isMeasureFamUub.phant_axioms [d d']%_measure_display_scope 
+  [X Y R] k%_function_scope
+isMeasureFamUub.phant_axioms is transparent
+Expands to: Constant mathcomp.analysis.kernel.isMeasureFamUub.phant_axioms
+Declared in library mathcomp.analysis.kernel, line 285, characters 0-185
+isMeasureFamUub.phant_axioms :
+forall [d d' : measure_display] [X : measurableType d]
+  [Y : measurableType d'] [R : realType],
+(X -&gt; {measure set Y -&gt; \bar R}%R) -&gt; Type
+
+isMeasureFamUub.phant_axioms is not universe polymorphic
+Arguments isMeasureFamUub.phant_axioms [d d']%_measure_display_scope 
+  [X Y R] k%_function_scope
+isMeasureFamUub.phant_axioms is transparent
+Expands to: Constant mathcomp.analysis.kernel.isMeasureFamUub.phant_axioms
+Declared in library mathcomp.analysis.kernel, line 285, characters 0-185
+isMeasureFamUub.phant_axioms :
+forall [d d' : measure_display] [X : measurableType d]
+  [Y : measurableType d'] [R : realType],
+(X -&gt; {measure set Y -&gt; \bar R}%R) -&gt; Type
+
+isMeasureFamUub.phant_axioms is not universe polymorphic
+Arguments isMeasureFamUub.phant_axioms [d d']%_measure_display_scope 
+  [X Y R] k%_function_scope
+isMeasureFamUub.phant_axioms is transparent
+Expands to: Constant mathcomp.analysis.kernel.isMeasureFamUub.phant_axioms
+Declared in library mathcomp.analysis.kernel, line 285, characters 0-185
+isMeasureFamUub.phant_axioms :
 forall [d d' : measure_display] [X : measurableType d]
   [Y : measurableType d'] [R : realType],
 (X -&gt; {measure set Y -&gt; \bar R}%R) -&gt; Type
@@ -1205,6 +1283,19 @@ Expands to: Constant
             mathcomp.analysis.normedtype_theory.normed_module.SubNormedModule.Exports.join_normed_module_SubNormedModule_between_Num_SubNormedZmodule_and_pseudometric_normed_Zmodule_TopologicalZmodule
 Declared in
 library mathcomp.analysis.normedtype_theory.normed_module, line 111, characters 0-291
+join_normed_module_NormedVector_between_pseudometric_structure_PseudoPointedMetric_and_vector_Vector :
+forall [d : filter_display] [K : numDomainType],
+normedVectType d K -&gt; vectType K
+
+join_normed_module_NormedVector_between_pseudometric_structure_PseudoPointedMetric_and_vector_Vector is not universe polymorphic
+Arguments
+  join_normed_module_NormedVector_between_pseudometric_structure_PseudoPointedMetric_and_vector_Vector
+  [d]%_fdisp_scope [K] T
+join_normed_module_NormedVector_between_pseudometric_structure_PseudoPointedMetric_and_vector_Vector is transparent
+Expands to: Constant
+            mathcomp.analysis.normedtype_theory.normed_module.NormedVector.Exports.join_normed_module_NormedVector_between_pseudometric_structure_PseudoPointedMetric_and_vector_Vector
+Declared in
+library mathcomp.analysis.normedtype_theory.normed_module, line 185, characters 0-135
 </p><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.functional_analysis.hahn_banach_theorem</summary><ul><li><a href="mathcomp.analysis.functional_analysis.hahn_banach_theorem.html#ref:23541">hahn_banach_extension_hausdorff 23541</a></li><li><a href="mathcomp.analysis.functional_analysis.hahn_banach_theorem.html#ref:24181">hahn_banach_extension_hausdorff 24181</a></li><li><a href="mathcomp.analysis.functional_analysis.hahn_banach_theorem.html#ref:24235">hahn_banach_extension_hausdorff 24235</a></li><li><a href="mathcomp.analysis.functional_analysis.hahn_banach_theorem.html#ref:19483">hahn_banach_extension_initialsubctvs 19483</a></li><li><a href="mathcomp.analysis.functional_analysis.hahn_banach_theorem.html#ref:19778">hahn_banach_extension_initialsubctvs 19778</a></li><li><a href="mathcomp.analysis.functional_analysis.hahn_banach_theorem.html#ref:19968">hahn_banach_extension_initialsubctvs 19968</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/tvs.v#L430" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:20422" class="id link"><a href="mathcomp.analysis.topology_theory.initial_topology.html#sub_initial_topology">sub_initial_topology</a></span><span class="id"> </span><span id="ref:20443" class="id link"><a href="mathcomp.analysis.normedtype_theory.tvs.html#SubLmodule_isSubConvexTvs.U">U</a></span>.<br>
 <br>
@@ -1640,19 +1731,6 @@ Qed.</div></details>
 <span class="id">}</span>.<br>
 <br>
 <span class="vernacular">Definition</span><span class="id"> </span><span id="filter_from_basis0" class="id"><span name="filter_from_basis0" class="id anchor tooltip">filter_from_basis0<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>join_normed_module_NormedVector_between_pseudometric_structure_PseudoPointedMetric_and_vector_Vector :
-forall [d : filter_display] [K : numDomainType],
-normedVectType d K -&gt; vectType K
-
-join_normed_module_NormedVector_between_pseudometric_structure_PseudoPointedMetric_and_vector_Vector is not universe polymorphic
-Arguments
-  join_normed_module_NormedVector_between_pseudometric_structure_PseudoPointedMetric_and_vector_Vector
-  [d]%_fdisp_scope [K] T
-join_normed_module_NormedVector_between_pseudometric_structure_PseudoPointedMetric_and_vector_Vector is transparent
-Expands to: Constant
-            mathcomp.analysis.normedtype_theory.normed_module.NormedVector.Exports.join_normed_module_NormedVector_between_pseudometric_structure_PseudoPointedMetric_and_vector_Vector
-Declared in
-library mathcomp.analysis.normedtype_theory.normed_module, line 185, characters 0-135
-join_normed_module_NormedVector_between_pseudometric_structure_PseudoPointedMetric_and_vector_Vector :
 forall [d : filter_display] [K : numDomainType],
 normedVectType d K -&gt; vectType K
 
